@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our First Memory</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #7a1f2b, #4b0f17);
+        font-family: 'Playfair Display', serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #4b0f17;
+        overflow-x: hidden;
+    }
+
+    .card {
+        max-width: 800px;
+        background: #f7efe6;
+        padding: 50px 40px;
+        border-radius: 24px;
+        box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        animation: fadeIn 1.5s ease forwards;
+        position: relative;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 2px dashed rgba(122, 31, 43, 0.25);
+        border-radius: 18px;
+        pointer-events: none;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    header h1 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 3.2rem;
+        color: #7a1f2b;
+        margin: 0;
+    }
+
+    header p {
+        margin-top: 8px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-size: 1rem;
+        color: #6a2a32;
+    }
+
+    .photo {
+        margin: 30px 0;
+        animation: softZoom 2s ease forwards;
+    }
+
+    @keyframes softZoom {
+        from { transform: scale(0.96); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .photo img {
+        width: 100%;
+        height: auto;
+        border-radius: 18px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    }
+
+    .message {
+        text-align: center;
+        font-size: 1.3rem;
+        line-height: 1.8;
+        margin-top: 25px;
+    }
+
+    footer {
+        margin-top: 40px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 1rem;
+    }
+
+    footer a {
+        text-decoration: none;
+        color: #7a1f2b;
+        transition: opacity 0.3s ease;
+    }
+
+    footer a:hover {
+        opacity: 0.7;
+    }
+    #last{
+        text-transform: lowercase;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <header>
+        <h1>Through Hardship and joy</h1>
+        <p id="last"> I understand that our relationship it's not without obstacles, and sometimes I can be a pain in the ass. But know that I will always love you and be better for you, for us. </p>
+    </header>
+
+    <div class="photo">
+        <img src="valz.jpeg" alt="Us together">
+    </div>
+
+    <div class="message">
+        I won't forget to wipe the toilet seats, I'll treat you with respect, I'll treat you more Chagee/Chatramue, I'll never forget your ice water, I'll shave more often, I'll Pijat you more often!
+   
+   <div>I pray that we grow together in love, faith, and wealth</div>
+   <div>*just wait for the kelly, that's why i'm grinding hard HAHAHAH</div>
+   
+    </div>
+
+    <footer>
+        <a href="valentine.html">← Back to all moments</a>
+    
+    </footer>
+
+</div>
+
+</body>
+</html>

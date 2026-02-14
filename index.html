@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Before We Go On…</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Playfair Display', serif;
+        background: radial-gradient(circle at top, #7a1f2b, #4b0f17);
+        color: #4b0f17;
+        overflow-x: hidden;
+    }
+
+    /* Floating hearts background */
+    .hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 1.2rem;
+        opacity: 0.6;
+        animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) scale(1); opacity: 0; }
+        20% { opacity: 0.6; }
+        100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+    }
+
+    /* Card container */
+    .card {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 80px auto;
+        padding: 60px 40px;
+        background: #f7efe6;
+        border-radius: 24px;
+        box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        animation: fadeIn 1.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lace border illusion */
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 2px dashed rgba(122, 31, 43, 0.25);
+        border-radius: 18px;
+        pointer-events: none;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    header h1 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 3.5rem;
+        color: #7a1f2b;
+        margin: 0;
+        animation: softGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes softGlow {
+        0%, 100% { text-shadow: 0 0 0 rgba(122,31,43,0); }
+        50% { text-shadow: 0 0 15px rgba(122,31,43,0.35); }
+    }
+
+    header p {
+        margin-top: 10px;
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #6a2a32;
+    }
+
+    .message {
+        text-align: center;
+        font-size: 1.4rem;
+        line-height: 1.8;
+        margin: 40px auto;
+        max-width: 700px;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .gallery img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .gallery img:hover {
+        transform: scale(1.06);
+        box-shadow: 0 15px 35px rgba(122,31,43,0.45);
+    }
+
+    footer {
+        text-align: center;
+        margin-top: 50px;
+        font-style: italic;
+        font-size: 1.1rem;
+        color: #6a2a32;
+    }
+    .captionn{
+        text-decoration: none;
+        
+        color: #4b0f17;
+        text-align: center;
+        text-decoration-line: none;
+    }
+    a:link, a:visited, a:active{
+        text-decoration: none;
+    }
+    /* Button Base Style */
+.button {
+    display: inline-block;
+    padding: 18px 50px;
+    font-size: 1.4rem;
+    font-family: 'Playfair Display', serif;
+    border-radius: 50px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 1px;
+}
+
+/* YES Button */
+.b1 {
+    background: linear-gradient(135deg, #a83246, #7a1f2b);
+    color: #fff;
+    box-shadow: 0 10px 25px rgba(122, 31, 43, 0.4);
+}
+
+.b1:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(122, 31, 43, 0.6);
+}
+
+/* Soft glowing pulse */
+.b1::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50px;
+    background: radial-gradient(circle, rgba(255,255,255,0.4), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.b1:hover::after {
+    opacity: 1;
+}
+
+
+/* NO Button */
+.b2 {
+    background: #f3d6d9;
+    color: #7a1f2b;
+    border: 2px solid #7a1f2b;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.b2:hover {
+    transform: translateY(-5px);
+    background: #e9b8bf;
+    box-shadow: 0 12px 25px rgba(122,31,43,0.35);
+}
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+    <header>
+        <h1> Be My Valentine ??</h1>
+        <p>pleaseeeee</p>
+    </header>
+
+
+    <div class="gallery">
+    <a href="valentine.html" class="gallery-item">
+        <div class="button b1">Yes</div>
+    </a>
+
+    <a href="valentine.html" class="gallery-item">
+    <div class="button b2" id="noBtn">No</div>
+
+    </a>
+
+
+</div>
+
+
+    <footer>
+        With all my heart,<br>
+        <strong>Your Valentine</strong>
+    </footer>
+</div>
+
+<script>
+const btn = document.getElementById("noBtn");
+
+btn.addEventListener("mouseover", () => {
+    btn.innerText = "Yes 💕";
+});
+
+btn.addEventListener("mouseout", () => {
+    btn.innerText = "No";
+});
+</script>
+
+
+</body>
+</html>
